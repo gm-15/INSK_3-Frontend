@@ -1,0 +1,1104 @@
+/* ===============================
+   기본 레이아웃 설정
+   =============================== */
+
+.pageLayout {
+  display: grid;
+  grid-template-columns: 800px 300px; /* 왼쪽: 뉴스 / 오른쪽: 랭킹 */
+  gap: 24px;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFFBEB; 
+  padding: 32px 32px;
+  box-sizing: border-box;
+  color: #222;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans KR", sans-serif;
+}
+
+/* 왼쪽 뉴스 컬럼 */
+.mainCol {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 오른쪽 사이드 컬럼 */
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ===============================
+   뉴스 카드 (왼쪽 메인)
+   =============================== */
+.card {
+  background: #fff;
+  border: 0px solid #cfcfcf; 
+   border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 32px 32px 32px;
+  box-sizing: border-box;
+} 
+
+/* 상단 제목/날짜 블록 */
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #202124;
+}
+
+.cardMeta {
+  font-size: 13px;
+  color: #666;
+}
+
+/* 카드 구분선 */
+.cardDivider {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  border-top: 1px solid #dcdcdc;
+}
+
+/* 뉴스 리스트 */
+.newsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 각 뉴스 항목 */
+.newsItem {
+  padding: 14px 0 18px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.newsHeadline {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1a0dab;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.newsHeadline:hover {
+  text-decoration: underline;
+}
+
+/* 뉴스 출처, 시간 */
+.newsSubInfo {
+  font-size: 13px;
+  color: #70757a;
+  margin-bottom: 6px;
+}
+
+.newsSource {
+  color: #444;
+  font-weight: 500;
+}
+
+.separator {
+  color: #aaa;
+  margin: 0 4px;
+}
+
+.newsTime {
+  color: #70757a;
+}
+
+/* 뉴스 미리보기 */
+.newsPreview {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.4;
+  max-width: 900px;
+  max-height: 3.6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
+/* ===============================
+   오른쪽 실시간 랭킹 박스
+   =============================== */
+.rankCard {
+  background: #fff;
+  border: 1px solid #cfcfcf;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: 2px;
+  padding: 20px;
+  padding-right: 50px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 20px; /* 스크롤해도 따라붙음 */
+}
+
+/* 랭킹 헤더 */
+.rankHeader {
+  font-size: 15px;
+  font-weight: 600;
+  color: #202124;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 8px;
+}
+
+/* 랭킹 리스트 */
+.rankList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rankItem {
+  display: flex;
+  align-items: flex-start;
+ 
+  gap: 5px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rankItem:last-child {
+  border-bottom: none;
+}
+
+.rankItem:hover {
+  background: #fafafa;
+}
+
+.rankIndex {
+  font-size: 14px;
+  font-weight: 600;
+  color: #202124;
+  min-width: 18px;
+}
+
+.rankTitle {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #202124;
+}
+
+.rankTitle:hover {
+  text-decoration: underline;
+}
+
+/* 페이지 전체 컨테이너 */
+.pageContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: #111827;
+}
+
+/* 2단 레이아웃 컨테이너 */
+.layoutContainer {
+  display: flex;
+  gap: 48px; /* 사이드바와 콘텐츠 사이 간격 */
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /*
+radius 적용을 위해 */
+}
+
+/* 왼쪽 사이드바 */
+.sidebar {
+  flex-shrink: 0; /* 줄어들지 않음 */
+  width: 240px;
+  padding: 24px;
+  /* 오른쪽 구분선 */
+  border-right: 1px solid #e5e7eb; 
+  background-color: #f9fafb;
+}
+
+.navButton {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border: none;
+  background-color: transparent;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.navButton:hover {
+  background-color: #f3f4f6;
+}
+
+/* 활성화된 탭 스타일 */
+.navButton.active {
+  background-color: #fff7ed;
+  color: #c2410c;
+}
+
+/* 오른쪽 콘텐츠 영역 */
+.content {
+  flex-grow: 1; /* 남은 공간을 모두 차지 */
+  padding: 32px;
+}
+
+.contentTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1f2937;
+}
+
+.description {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+/* --- 각 컴포넌트 내부 스타일 (이전과 유사) --- */
+
+.infoBox {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  margin-top: 24px;
+}
+.infoLabel {
+  font-weight: 600;
+  color: #6b7280;
+}
+.infoValue {
+  font-size: 1.125rem;
+  color: #1f2937;
+}
+
+/* .keywordInputContainer {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.keywordInput {
+  flex-grow: 1;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.keywordInput:focus {
+  outline: none;
+  border-color: #F97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+.addButton {
+  padding: 12px 24px;
+  background-color: #F97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.addButton:hover {
+  background-color: #ea580c;
+}
+.keywordList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.keywordTag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #fff7ed;
+  color: #c2410c;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  border: 1px solid #fed7aa;
+} */
+.deleteButton {
+  background: none;
+  border: none;
+  color: #9a3412;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.deleteButton:hover {
+  opacity: 1;
+}
+
+.titleContainer {
+  display: flex;
+  align-items: center; /* 아이콘과 텍스트를 세로 중앙 정렬 */
+  gap: 16px; /* 아이콘과 텍스트 사이의 간격 */
+  margin-bottom: 24px; /* 제목 영역과 아래 콘텐츠 사이의 간격 */
+}
+
+.titleIcon {
+  color: #F97316; /* 헤더의 다른 아이콘과 색상 통일 */
+  flex-shrink: 0; /* 아이콘이 찌그러지지 않도록 설정 */
+}
+
+.title {
+  font-size: 1.8rem; /* 글씨 크기를 약간 줄입니다 (30px) */
+  font-weight: 800;
+  color: #151e30;
+  /* margin-bottom 속성을 titleContainer로 옮겼으므로 여기서는 0으로 설정합니다 */
+  margin-bottom: 0; 
+  margin-top: 5px;
+}
+
+/* --- 이 2개 클래스를 CSS 파일 하단에 새로 추가하세요 --- */
+.categoryButton {
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: 1px solid #d1d5db; /* 연한 회색 테두리 */
+  background-color: #f9fafb; /* 연한 회색 배경 */
+  color: #374151; /* 어두운 회색 텍스트 */
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: 10px;
+}
+
+.categoryButton:hover {
+  background-color: #f3f4f6;
+  border-color: #adb5bd;
+}
+
+/* 선택된 카테고리 버튼의 스타일 */
+.categoryButton.selected {
+  background-color: #fff7ed; /* 주황색 계열 배경 */
+  color: #c2410c; /* 주황색 계열 텍스트 */
+  border-color: #fed7aa; /* 주황색 계열 테두리 */
+  font-weight: 700;
+}
+
+/* --- 이 아래 스타일들을 page.module.css에 추가하세요 --- */
+
+.articleList {
+  display: grid;
+  grid-template-columns: 1fr; /* 모바일에서는 1줄 */
+  gap: 40px;
+}
+
+/* 태블릿 이상에서는 2열 */
+@media (min-width: 768px) {
+  .articleList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 데스크탑 이상에서는 3열 (선택 사항) */
+/* @media (min-width: 1200px) {
+  .articleList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+} */
+
+
+/* 개별 기사 카드 */
+.articleCard {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* 그리드에서 카드 높이를 맞춤 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 카드 링크 스타일 초기화 */
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+}
+.cardLink:hover .articleCard {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cardCategory {
+  display: inline-block;
+  background-color: #fff7ed;
+  color: #c2410c;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  align-self: flex-start; /*
+내용물 크기만큼만 차지 */
+}
+
+.cardTitle {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 10px;
+  /* 제목이 길어지면 ... 처리 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardSummary {
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1;
+  margin-bottom: 0px;
+  /* 요약이 길어지면 ... 처리 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1; /*
+카드가 빈 공간 없이 채워지도록 함 */
+}
+
+
+/* 2단 레이아웃 전체 컨테이너 */
+.dashboardLayout {
+  display: flex;
+  flex-direction: column; /* 모바일에서는 세로로 쌓임 */
+  gap: 32px;
+}
+
+/* 왼쪽 컬럼 (기사 목록) */
+.leftColumn {
+  flex: 1;
+}
+
+/* 오른쪽 컬럼 (랭킹) */
+.rightColumn {
+  flex-shrink: 0;
+  width: 100%; /* 모바일에서는 꽉 참 */
+}
+
+/* 태블릿 (768px) 이상에서는 가로 2단 배치로 변경 */
+@media (min-width: 768px) {
+  .dashboardLayout {
+    flex-direction: row; /* 가로로 배치 */
+    align-items: flex-start; /* 상단 정렬 */
+  }
+  .leftColumn {
+    flex: 4; 
+  }
+  .rightColumn {
+    flex: 1; 
+    width: auto;
+    position: sticky;
+    top: 112px; 
+  }
+}
+
+/* 랭킹 박스 스타일 */
+.rankingBox {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+}
+
+.rankingTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.rankingTitle svg {
+  color: #F97316; /* 아이콘 색상 */
+}
+
+.rankingList {
+  list-style: none; /* 기본 숫자 제거 */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rankingList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rankingNumber {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #F97316;
+  width: 20px;
+  text-align: center;
+}
+
+.rankingLink {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #374151;
+  text-decoration: none;
+  line-height: 1.5;
+  
+  /* 제목이 길어지면 ... 처리 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rankingLink:hover {
+  text-decoration: underline;
+  color: #000;
+}
+
+/* --- 이 아래 스타일들을 page.module.css에 새로 추가하세요 --- */
+
+/* 1. 필터 탭 (카테고리 버튼) */
+.filterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  margin-bottom: 24px; /* 컨트롤 박스와의 간격 */
+}
+
+/* (계정 설정에서 이미 추가했다면 생략 가능) */
+.categoryButton {
+  padding: 8px 16px; /* 크기를 약간 줄임 */
+  border-radius: 20px;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.categoryButton:hover {
+  background-color: #f3f4f6;
+}
+.categoryButton.selected {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+  font-weight: 700;
+}
+/* (여기까지 생략 가능) */
+
+
+/* 2 & 3. 검색 + 정렬 컨트롤 박스 */
+.dashboardControls {
+  display: flex;
+  flex-direction: column; /* 모바일에서는 세로로 쌓임 */
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px; /* 2단 레이아웃과의 간격 */
+}
+@media (min-width: 768px) {
+  .dashboardControls {
+    flex-direction: row; /* 태블릿부터 가로 배치 */
+  }
+}
+
+/* 검색창 */
+.searchBox {
+  position: relative;
+  flex-grow: 1; /* 검색창이 남는 공간 다 차지 */
+}
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+.searchBox input {
+  width: 80%;
+  padding: 10px 12px 10px 40px; /* 아이콘 공간 확보 */
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.searchBox input:focus {
+  outline: none;
+  border-color: #F97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+
+/* 정렬 드롭다운 */
+.sortDropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background-color: white;
+  color: #4b5563;
+  margin-right: 50px;
+}
+.sortDropdown select {
+  border: none;
+  background-color: transparent;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sortDropdown select:focus {
+  outline: none;
+}
+
+/* 검색 결과 없음 */
+.noResults {
+  color: #6b7280;
+  font-size: 1rem;
+  text-align: center;
+  padding: 40px 0;
+}
+
+
+.dashboardControls {
+  display: flex;
+  flex-direction: column; /* 모바일에서는 세로로 쌓임 */
+  gap: 16px;
+  margin-bottom: 32px; 
+}
+/* 1024px (LG) 정도에서 가로 배치로 변경 */
+@media (min-width: 1024px) {
+  .dashboardControls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* 검색창 (기존과 동일) */
+.searchBox {
+  position: relative;
+  flex-grow: 1; 
+}
+
+
+
+.filterGroup {
+  display: flex;
+  flex-direction: column; /* 모바일에선 세로 */
+  gap: 16px;
+}
+@media (min-width: 768px) { /* 태블릿부턴 가로 */
+  .filterGroup {
+    flex-direction: row;
+    flex-shrink: 0; /* 줄어들지 않음 */
+  }
+}
+
+/* 날짜 필터 박스 (새로 추가) */
+.dateFilterBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background-color: white;
+  color: #4b5563;
+}
+.dateInput {
+  border: none;
+  background-color: transparent;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+/* (브라우저 기본 date input 스타일 초기화 - 선택사항) */
+.dateInput::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+.dateInput:focus {
+  outline: none;
+}
+
+/* 정렬 드롭다운 (기존과 동일) */
+.sortDropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background-color: white;
+  color: #4b5563;
+}
+/* --- 이 아래 스타일들을 page.module.css에 새로 추가하세요 --- */
+
+/* 기사 상세 페이지 컨테이너 */
+.detailHeader {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.detailCategory {
+  display: inline-block;
+  background-color: #fff7ed;
+  color: #c2410c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.detailTitle {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.detailMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #6b7280;
+}
+@media (min-width: 768px) {
+  .detailMeta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.detailTags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.detailTags svg {
+  margin-right: 4px;
+}
+.detailTags span {
+  background-color: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.detailDate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 요약 & 인사이트 섹션 */
+.detailSection {
+  margin-bottom: 40px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  padding: 24px 32px;
+}
+
+.detailSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+.detailSectionTitle svg {
+  color: #F97316;
+}
+
+.detailSummary,
+.detailInsight {
+  font-size: 1.1rem; /* 17.6px */
+  color: #374151;
+  line-height: 1.8;
+  white-space: pre-wrap; /* 줄바꿈을 그대로 표시 */
+}
+
+/* 원본 링크 버튼 */
+.detailLinkContainer {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.detailLinkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #F97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.detailLinkButton:hover {
+  background-color: #ea580c;
+}
+
+
+/* --- 이 아래 스타일들을 page.module.css에 새로 추가하세요 --- */
+
+/* 기사 상세 페이지 컨테이너 */
+.detailHeader {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.detailCategory {
+  display: inline-block;
+  background-color: #fff7ed;
+  color: #c2410c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.detailTitle {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.detailMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #6b7280;
+}
+@media (min-width: 768px) {
+  .detailMeta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.detailTags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.detailTags svg {
+  margin-right: 4px;
+}
+.detailTags span {
+  background-color: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.detailDate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 요약 & 인사이트 섹션 */
+.detailSection {
+  margin-bottom: 40px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  padding: 24px 32px;
+}
+
+.detailSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+.detailSectionTitle svg {
+  color: #F97316;
+}
+
+.detailSummary,
+.detailInsight {
+  font-size: 1.1rem; /* 17.6px */
+  color: #374151;
+  line-height: 1.8;
+  white-space: pre-wrap; /* 줄바꿈을 그대로 표시 */
+}
+
+/* 원본 링크 버튼 */
+.detailLinkContainer {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.detailLinkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #F97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.detailLinkButton:hover {
+  background-color: #ea580c;
+}
+
+/* 피드백 버튼 컨테이너 */
+.feedbackContainer {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  gap: 12px;
+}
+
+/* 피드백 버튼 기본 스타일 */
+.feedbackButton {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 8px 16px;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.feedbackButton:hover {
+  background-color: #f9fafb;
+}
+
+/* '좋아요' 선택 시 스타일 */
+.feedbackButton.liked {
+  color: #F97316;
+  border-color: #fed7aa;
+  background-color: #fff7ed;
+}
+
+/* '싫어요' 선택 시 스타일 */
+.feedbackButton.disliked {
+  color: #dc2626;
+  border-color: #fecaca;
+  background-color: #fef2f2;
+}
+
+/* --- 이 아래 스타일들을 page.module.css에 새로 추가하세요 --- */
+
+/* (기존) .detailSectionTitle의 margin-bottom을 제거 */
+.detailSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  /* ✅ margin-bottom: 16px; -> 이 줄을 삭제하거나 0으로 변경 */
+  margin-bottom: 0;
+}
+.detailSectionTitle svg {
+  color: #F97316;
+}
+
+/* ✅ (신규) 섹션 제목과 PDF 버튼을 묶는 헤더 */
+.detailSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px; /*
+h2에 있던 margin을 여기로 이동 */
+}
+
+/* PDF 다운로드 버튼 스타일 */
+.downloadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.downloadButton:hover {
+  background-color: #e5e7eb;
+}
+.downloadButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
